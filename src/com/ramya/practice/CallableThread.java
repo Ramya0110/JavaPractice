@@ -1,0 +1,35 @@
+package com.ramya.practice;
+
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+
+public class CallableThread {
+public static void main(String[] args) {
+	ExecutorService executor = Executors.newSingleThreadExecutor();
+	Callable<Integer> callableTask = ()-> {
+		Thread.sleep(5000);
+		return 1;
+	};
+	Runnable runnable = ()->{
+		System.out.println("Runnable");
+	};
+	Future<Integer> result = executor.submit(callableTask);
+	executor.submit(runnable);
+	try {
+		System.out.println(result.get());
+	} catch (InterruptedException e) {
+		// TODO Auto-generated catch block
+		e.printStackTrace();
+	} catch (ExecutionException e) {
+		// TODO Auto-generated catch block
+		e.printStackTrace();
+	}
+	finally {
+		executor.shutdown();
+	}
+		
+}
+}
